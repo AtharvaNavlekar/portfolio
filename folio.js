@@ -2,7 +2,37 @@
 const byId = id => document.getElementById(id);
 const motion = byId('motion');
 const preference = matchMedia('(prefers-reduced-motion: reduce)');
+const autograph = byId('autograph');
+const pens = [...autograph.querySelectorAll('.pen')];
+let writing = [];
+function finishSignature() {
+  writing.forEach(animation=>animation.cancel());
+  writing=[];
+}
+function sign() {
+  if(autograph.disabled || !autograph.animate) return;
+  finishSignature();
+  const timings = [[0,920],[975,260],[1310,530],[1810,860],[2780,580]];
+  writing=pens.map((pen,index)=>{
+    const [delay,duration]=timings[index];
+    pen.style.strokeDasharray='1 1';
+    return pen.animate([{strokeDashoffset:'1'},{strokeDashoffset:'0'}],
+      {duration,delay,fill:'backwards',easing:'cubic-bezier(.36,.06,.29,1)'});
+  });
+}
+autograph.onclick=sign;
+if('IntersectionObserver' in window){
+  const observer=new IntersectionObserver(entries=>{
+    if(entries.some(e=>e.isIntersecting && e.intersectionRatio>=.25)){
+      observer.disconnect();
+      sign();
+    }
+  },{threshold:.25});
+  observer.observe(autograph);
+}
 function setMotion(paused) {
+  autograph.disabled=paused;
+  if(paused) finishSignature();
   document.documentElement.classList.toggle('still',paused);
   motion.textContent=paused?'Play animations':'Pause animations';
 }
