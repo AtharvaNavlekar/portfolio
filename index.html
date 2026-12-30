@@ -6,37 +6,47 @@
 <meta name="description" content="Atharva Navlekar, full-stack developer and business audit analyst in Mumbai. Explore DialPulse and Lecture Manager.">
 <meta name="theme-color" content="#000000">
 <title>Atharva Navlekar — Full-stack Developer in Mumbai</title>
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' fill='%23191919'/%3E%3Ctext x='5' y='29' fill='white' font-size='25'%3EAN%3C/text%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%0A%20%20%3C!--%20Background%20--%3E%0A%20%20%3Crect%20fill%3D%22%23050505%22%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2212%22%2F%3E%0A%20%20%0A%20%20%3C!--%20Letter%20A%20(centered)%20--%3E%0A%20%20%3Cpath%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-width%3D%222.5%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%20d%3D%22M10%2050%20L22%2014%20L34%2050%20M14%2040%20L30%2040%22%2F%3E%0A%20%20%0A%20%20%3C!--%20Letter%20N%20(centered)%20--%3E%0A%20%20%3Cpath%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-width%3D%222.5%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%20d%3D%22M38%2050%20L38%2014%20L54%2050%20L54%2014%22%2F%3E%0A%3C%2Fsvg%3E%0A">
 <link rel="stylesheet" href="folio.css">
 <script src="folio.js" defer></script>
 </head>
 <body id="top">
 <a class="skip" href="#main">Skip to content</a>
-<header><a class="brand" href="#top"><b>AN</b>Atharva Navlekar</a>
-<button id="menu" aria-expanded="false" aria-controls="links">Menu ☰</button>
-<nav id="links"><a href="#work">Work</a><a href="#about">About</a><a href="#contact">Contact</a><a class="resume" href="https://atharvanavlekar.netlify.app/Assets/Atharva%20Deepak%20Navlekar.pdf">Résumé <span class="arrow" aria-hidden="true">→</span></a></nav></header>
+<nav id="nav" aria-label="Main">
+<a class="logo-link" href="#top" aria-label="The Navlekar — back to top"><b>THE.</b>NAVLEKAR</a>
+<a class="nav-btn" href="#contact">CONTACT ME</a>
+</nav>
 <main id="main">
 <section class="hero">
 <div class="intro">
 <div class="label location"><i></i> Mumbai, India <span>/</span> <time id="clock">IST</time></div>
 <h1>Full-stack<br><em>developer.</em></h1>
 <p>I’m Atharva, a developer and business audit analyst. I build software for teams that manage leads, review records and follow up with customers.</p>
-<div class="actions"><a class="primary" href="#work">Explore work <span>↓</span></a><a class="under" href="#contact">Get in touch <span class="arrow" aria-hidden="true">→</span></a></div>
+<div class="actions"><a class="primary" href="#work">Explore work <span>↓</span></a><a class="under" href="https://atharvanavlekar.netlify.app/Assets/Atharva%20Deepak%20Navlekar.pdf">Résumé <span class="arrow" aria-hidden="true">→</span></a></div>
 </div>
 <figure>
-<noscript><style>figure,#menu{display:none}nav{display:flex!important;position:static;flex-direction:row;flex-wrap:wrap}header{height:auto;flex-wrap:wrap}.hero{display:block}.sample,#copy{display:none}</style></noscript><div id="plate" aria-hidden="true"></div>
+<noscript><style>figure,.steps,#copy,#motion{display:none}.hero{display:block}</style></noscript><div id="plate" aria-hidden="true"></div>
 <figcaption><a id="figureLink" href="#dialpulse" aria-live="polite">Fig. 01 &nbsp; / &nbsp; DialPulse <span class="arrow" aria-hidden="true">→</span></a><div><button id="prev" aria-label="Previous project illustration">←</button><button id="next" aria-label="Next project illustration">→</button></div></figcaption>
 </figure>
 </section>
 <section id="work">
 <div class="heading"><h2>Selected work<sup>(02)</sup></h2><span class="label">Project index</span></div>
-<details id="dialpulse"><summary><small>01</small><strong>DialPulse</strong><span>CRM platform · In development</span><b></b></summary>
+<details open id="dialpulse"><summary><small>01</small><strong>DialPulse</strong><span>CRM platform · In development</span><b></b></summary>
 <article><div><h3>Who follows up next?</h3><p>In a loan enquiry, a team needs to know what the customer asked for, who owns the enquiry and when to call back. I’m building DialPulse to bring that information together.</p><p>The client CRM handles customer records and financial profiles. Separate tools handle platform administration and integrations.</p><div class="stack">React · TypeScript · Express · PostgreSQL</div></div>
 <div class="sample"><div class="label">Illustrative workflow · sample data</div>
 <div class="steps"><button aria-pressed="true">Enquiry</button><button aria-pressed="false">Assignment</button><button aria-pressed="false">Follow-up</button></div>
 <div aria-live="polite"><h3 id="stage">Home loan enquiry</h3><p id="note">A customer requests a call about a home loan. The team records the request and preferred contact time.</p></div></div></article></details>
-<details id="lecture"><summary><small>02</small><strong>Lecture Manager</strong><span>Academic management · Web</span><b></b></summary>
+<details open id="lecture"><summary><small>02</small><strong>Lecture Manager</strong><span>Academic management · Web</span><b></b></summary>
 <article><div><h3>One place for the academic week</h3><p>I built Lecture Manager to organise lecture schedules, attendance and assignments. A faculty directory gives students a way to identify the right contact for each class.</p><div class="stack">React · Tailwind CSS · Node.js</div></div><div><h3>Design decision</h3><p>A timetable answers when a class takes place. An attendance record answers who actually attended. The interface needs to keep both records distinct while making them easy to compare.</p><a class="under" href="https://www.jetir.org/view?paper=JETIR2602031">Related research <span class="arrow" aria-hidden="true">→</span></a></div></article></details>
+</section>
+<section id="skills" aria-labelledby="skills-heading">
+<div class="label">Engineering toolkit</div>
+<h2 id="skills-heading">How I build <em>software.</em></h2>
+<div class="disciplines">
+<div><small>01 / Interface</small><h3>Frontend</h3><p>I start with the task on screen. For a caller, that means seeing the latest enquiry and the next action together.</p><div class="stack">React · TypeScript · Tailwind CSS</div></div>
+<div><small>02 / Workflows</small><h3>Backend</h3><p>I use APIs to check permissions and validate updates before a change reaches a shared record.</p><div class="stack">Node.js · Express · REST</div></div>
+<div><small>03 / Records</small><h3>Data</h3><p>I keep a customer’s profile separate from individual enquiries so a second application can have its own history.</p><div class="stack">PostgreSQL · SQL · Drizzle</div></div>
+</div>
 </section>
 <section id="about"><div><div class="label">About me</div><h2>From audit<br>to <em>software.</em></h2></div><div>
 <p>Working in financial operations taught me to look for the handoffs where information gets lost. That’s where I start when I design a workflow.</p>
@@ -44,7 +54,24 @@
 <dt>Business Development Intern</dt><dd>PriyaQubit · September – December 2025</dd>
 <dt>BSc Information Technology</dt><dd>Thakur Shyamnarayan Degree College · 2023–2026</dd></dl>
 <a class="under" href="https://atharvanavlekar.netlify.app/Assets/Atharva%20Deepak%20Navlekar.pdf">View résumé <span class="arrow" aria-hidden="true">→</span></a></div></section>
+<section class="signature" aria-labelledby="opportunities">
+<div class="animated-logo">
+                <svg viewBox="0 0 200 140" class="an-svg" aria-hidden="true">
+                    <!-- Decorative circle (background) -->
+                    <circle class="deco-circle" cx="100" cy="70" r="65" />
+                    <!-- Letter A - centered -->
+                    <path class="letter-path letter-a-path" d="M40 110 L70 30 L100 110 M53 80 L87 80" />
+                    <!-- Letter N - spaced right -->
+                    <path class="letter-path letter-n-path" d="M110 110 L110 30 L160 110 L160 30" />
+                </svg>
+                <p class="full-name">ATHARVA NAVLEKAR</p>
+            </div>
+<div class="opportunity"><div class="label">Current status</div>
+<h2 id="opportunities">Open to<br><em>opportunities.</em></h2>
+<p>I’m based in Mumbai and interested in full-stack development and business analysis roles, especially on teams building financial software.</p>
+<a class="primary" href="#contact">Get in touch <span>↓</span></a></div>
+</section>
 </main>
 <footer id="contact"><div class="label">Contact</div><h2>Let’s talk.</h2><a href="mailto:thenavlekar@gmail.com">thenavlekar@gmail.com <span class="arrow" aria-hidden="true">→</span></a><button id="copy">Copy email</button>
-<div class="bottom"><a href="https://github.com/AtharvaNavlekar">GitHub <span class="arrow" aria-hidden="true">→</span></a><a href="https://www.linkedin.com/in/atharvanavlekar/">LinkedIn <span class="arrow" aria-hidden="true">→</span></a><a href="#top">Back to top ↑</a></div></footer>
+<div class="bottom"><button id="motion">Pause animations</button><a href="https://github.com/AtharvaNavlekar">GitHub <span class="arrow" aria-hidden="true">→</span></a><a href="https://www.linkedin.com/in/atharvanavlekar/">LinkedIn <span class="arrow" aria-hidden="true">→</span></a><a href="#top">Back to top ↑</a></div></footer>
 </body></html>
