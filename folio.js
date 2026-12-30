@@ -119,3 +119,16 @@ copy.onclick=async()=>{
   catch{window.prompt('Copy email address',address)}
   setTimeout(()=>copy.textContent='Copy email',2000);
 };
+const backToTop = byId('go-up-btn');
+function updateBackToTop() {
+  backToTop.classList.toggle('show',window.scrollY > 450);
+}
+window.addEventListener('scroll',updateBackToTop,{passive:true});
+updateBackToTop();
+const contactButton=document.querySelector('.nav-btn');
+contactButton.onpointermove=e=>{
+  if(e.pointerType!=='mouse'||autograph.disabled) return;
+  const r=contactButton.getBoundingClientRect();
+  contactButton.style.translate=((e.clientX-r.left-r.width/2)*.1)+'px '+((e.clientY-r.top-r.height/2)*.1)+'px';
+};
+contactButton.onpointerleave=()=>contactButton.style.translate='';
