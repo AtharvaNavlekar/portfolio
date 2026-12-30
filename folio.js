@@ -1,15 +1,14 @@
 'use strict';
 const byId = id => document.getElementById(id);
-const menu = byId('menu');
-function toggleMenu(open) {
-  menu.setAttribute('aria-expanded',String(open));
-  menu.textContent=open?'Close ×':'Menu ☰';
+const motion = byId('motion');
+const preference = matchMedia('(prefers-reduced-motion: reduce)');
+function setMotion(paused) {
+  document.documentElement.classList.toggle('still',paused);
+  motion.textContent=paused?'Play animations':'Pause animations';
 }
-menu.onclick=()=>toggleMenu(menu.getAttribute('aria-expanded')!=='true');
-document.addEventListener('click',e=>{if(!menu.contains(e.target)) toggleMenu(false)});
-document.addEventListener('keydown',e=>{
-  if(e.key==='Escape' && menu.getAttribute('aria-expanded')==='true'){ toggleMenu(false); menu.focus() }
-});
+setMotion(preference.matches);
+motion.onclick=()=>setMotion(!document.documentElement.classList.contains('still'));
+preference.addEventListener('change',e=>setMotion(e.matches));
 const india = new Intl.DateTimeFormat('en-GB',{hour:'2-digit',minute:'2-digit',timeZone:'Asia/Kolkata'});
 function tick(){byId('clock').textContent=india.format(new Date())+' IST'}
 tick();
