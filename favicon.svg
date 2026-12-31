@@ -1,10 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <!-- Background -->
-  <rect fill="#050505" width="64" height="64" rx="12"/>
-  
-  <!-- Letter A (centered) -->
-  <path fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" d="M10 50 L22 14 L34 50 M14 40 L30 40"/>
-  
-  <!-- Letter N (centered) -->
-  <path fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" d="M38 50 L38 14 L54 50 L54 14"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+<title>Atharva Navlekar</title>
+<rect width="64" height="64" rx="12" fill="#000"/>
+<path fill="#fff" fill-rule="evenodd" d="M4 49 24 15H34L50 36V15H58V49H51L36 29V49H28V41H17L12 49ZM21 34H28V22Z"/>
 </svg>
