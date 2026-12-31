@@ -211,27 +211,40 @@ article{padding-block:14px 44px}
 
 @media(max-width:1080px){.signature{grid-template-columns:1fr;gap:42px}}
 
-/* Original contact layout */
-#footer{position:relative;min-height:max(50vh,345px);display:flex;align-items:center;justify-content:center;text-align:center;background:#000;color:white;font-family:Geist,Arial,sans-serif;padding:55px 0 80px}
+/* Contact */
+#footer{position:relative;text-align:center;border-top:1px solid var(--line)}
 #contact{position:absolute;top:0}
-.footer-content h3{font:500 14px/1.4 Geist,Arial,sans-serif;letter-spacing:.1em;margin-bottom:10px}
-.footer-content h2{font:500 4vw/1.36 Geist,Arial,sans-serif;letter-spacing:-.03em;margin:0 0 30px}
-#email-link:hover{color:#ccc;text-decoration:underline}
-.socials,.utilities{display:flex;align-items:center;justify-content:center;gap:40px}
-.socials a{font-weight:500;color:white;padding:10px 0;transition:color .3s,transform .3s}
-.socials a:hover{color:#ccc;transform:translateY(-3px)}
-.utilities{position:absolute;bottom:55px;color:#aaa;font-size:12px;gap:24px}
-.utilities button{padding:9px 0}
-.utilities button:hover{color:white}
-.copyright{position:absolute;bottom:20px}
-.copyright p{font-size:12px;color:#909090;margin:0}
+.footer-content{padding:clamp(60px,7vw,112px) 0}
+.footer-content .label{display:flex;align-items:center;justify-content:center;gap:15px;color:#bbb}
+.footer-content .label::before,.footer-content .label::after{content:"";width:36px;height:1px;background:#555}
+.footer-content h2{font-size:min(8.3vw,136px);line-height:1.06;margin:24px 0 32px}
+.mail-row,.socials,.footer-base{display:flex;align-items:center;justify-content:center;flex-wrap:wrap}
+.mail-row{gap:16px}
+#email-link{font-size:clamp(18px,2vw,30px);letter-spacing:-.035em;border-bottom:1px solid #777;padding:6px 0}
+#copy{border-radius:30px;border:1px solid #494949;color:#ddd;font-size:13px;min-width:106px;min-height:44px}
+#copy:hover,#copy:focus-visible{color:#111;background:#fff}
+.socials{gap:clamp(18px,3vw,50px);margin-top:38px}
+.socials a,.footer-base button{display:inline-flex;align-items:center;min-height:44px;gap:6px}
+.socials a{color:#ccc;font-size:15px;transition:color .2s,transform .2s}
+.socials a:hover{color:white;transform:translateY(-3px)}
+.footer-base{justify-content:space-between;border-top:1px solid var(--line);padding:18px 82px 18px 0;font-size:13px;color:#aaa}
+.footer-base button:hover{color:white}
+@media(max-width:700px){
+ .footer-content h2{font-size:14vw;max-width:7em;margin:22px auto 26px}
+ .mail-row{flex-direction:column}
+ .socials{margin-top:24px}
+ .footer-base{font-size:12px;padding-right:44px;gap:4px}
+}
+@media(max-width:380px){
+ .footer-base{flex-direction:column;padding:18px 0}
+ .socials a{font-size:14px}
+}
 #go-up-btn{position:fixed;bottom:40px;right:40px;display:grid;place-items:center;border-radius:50%;width:60px;height:60px;color:white;background:#141414cc;border:1px solid #393939;backdrop-filter:blur(20px);z-index:5;opacity:0;visibility:hidden;transform:translateY(20px);transition:all .35s}
 #go-up-btn.show{opacity:1;visibility:visible;transform:none}
 #go-up-btn svg{width:28px;height:28px}
 #go-up-btn:hover{background:white;color:black}
-@media(max-width:900px){#go-up-btn{bottom:10px;right:8px;width:42px;height:42px}.footer-content h2{font-size:min(7.6vw,46px)}}
-@media(max-width:600px){.socials{gap:6vw;font-size:14px}.footer-content h2{font-size:7.6vw}.copyright p{font-size:11px}.utilities{gap:16px}}
-@media(max-width:370px){.nav-btn{padding-inline:12px}.copyright{bottom:35px}.copyright p{font-size:10px}.utilities{bottom:64px}}
+@media(max-width:900px){#go-up-btn{bottom:10px;right:8px;width:42px;height:42px}}
+@media(max-width:370px){.nav-btn{padding-inline:12px}}
 .still .nav-btn,.still .socials a,.still #go-up-btn{transition:none;transform:none}
 
 #experience{border-top:1px solid var(--line);padding-block:clamp(55px,7vw,115px)}
