@@ -64,7 +64,7 @@ function draw(n){
   const item=list[current];
   const link=byId('figureLink');
   link.href='#'+item.id;
-  link.textContent='Fig. 0'+(current+1)+' / '+item.querySelector('strong').textContent+' ↗';
+  link.textContent='Project 0'+(current+1)+' / '+item.querySelector('strong').textContent+' ↗';
   byId('plate').innerHTML=`<svg viewBox="0 0 600 472" xmlns="http://www.w3.org/2000/svg">
   <path d="M19 25h12m-6-6v12M569 25h12m-6-6v12M19 447h12m-6-6v12M569 447h12m-6-6v12" stroke="#aaa" stroke-width="1.8"/>
   <g stroke="#666" fill="none" stroke-dasharray="4 5">
@@ -89,8 +89,8 @@ byId('figureLink').addEventListener('click',()=>{list[current].open=true; if(loc
 reveal();
 const stages=[
  [byId('stage').textContent,byId('note').textContent],
- ['Assign a caller','Rohan takes ownership of the enquiry. The team can see who is responsible for the first call.'],
- ['Schedule the next call','The customer asks for a call on Thursday at 4 pm. Rohan records the next action alongside the enquiry.']
+ ['Assign a caller','Rohan is assigned to the enquiry. Everyone on the team can see that he will make the first call.'],
+ ['Schedule the next call','The customer asks for a call on Thursday at 4 pm. Rohan saves the time with the enquiry.']
 ];
 const steps=document.querySelectorAll('.steps button');
 steps.forEach((button,i)=>button.onclick=()=>{
