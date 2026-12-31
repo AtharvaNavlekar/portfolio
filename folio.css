@@ -1,6 +1,6 @@
 *{box-sizing:border-box}
 :root{color-scheme:dark;--ink:#f6f6f6;--accent:#dfdfdf;--paper:#000;--line:#353535;--dot:#fff;scroll-behavior:smooth}
-html{overflow-x:clip;scrollbar-width:none}
+html{background:var(--paper);overflow-x:clip;scrollbar-width:none}
 html::-webkit-scrollbar{display:none}
 /* Measure the full-bleed artwork against usable page width. */
 @supports(width:1cqw){
