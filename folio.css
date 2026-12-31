@@ -627,3 +627,19 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 @media(prefers-reduced-transparency:reduce),(forced-colors:active){
   #nav{background:#101010;backdrop-filter:none;-webkit-backdrop-filter:none}
 }
+
+/* The same engraving frames the project illustration and closes the page. */
+#plate:has(.engraving){overflow:clip;
+ background:radial-gradient(ellipse closest-side,#192537 0%,#0a121c 58%,transparent 100%);
+ isolation:isolate;
+}
+#plate:has(.engraving) svg{inset:18%;width:64%;height:64%;filter:sepia(.22) hue-rotate(168deg) saturate(1.5)}
+.engraving{display:none}
+#plate:has(.engraving) .engraving{display:block;position:absolute;width:112%;height:auto;pointer-events:none;mix-blend-mode:screen;filter:sepia(.33) hue-rotate(168deg) saturate(1.6) brightness(.9)}
+.engraving.left{top:-1%;left:-5%;clip-path:inset(0 52% 0 0);mask-image:linear-gradient(90deg,transparent 6%,black 25%)}
+.engraving.right{bottom:-2%;right:-5%;clip-path:inset(0 0 0 52%);mask-image:linear-gradient(270deg,transparent 6%,black 25%)}
+@media(prefers-reduced-motion:no-preference){
+ html:not(.still) .engraving{animation:drift 8s ease-in-out infinite alternate}
+ html:not(.still) .engraving.right{animation-direction:alternate-reverse}
+}
+@keyframes drift{from{translate:-.6% -2%}to{translate:.6% 2%}}
