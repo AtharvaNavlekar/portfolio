@@ -107,8 +107,14 @@ copy.onclick=async()=>{
 };
 const backToTop = byId('go-up-btn');
 function updateBackToTop() {
+  const distance = document.documentElement.scrollHeight - innerHeight;
+  const progress = distance > 0 ? Math.min(1, Math.max(0, scrollY / distance)) : 0;
+  if(innerWidth < 1350) backToTop.style.setProperty('--page-end', Math.max(0,distance-scrollY)+'px');
+  else backToTop.style.removeProperty('--page-end');
+  backToTop.style.setProperty('--remaining', (100 * (1 - progress)).toFixed(2));
   backToTop.classList.toggle('show',window.scrollY > 450);
 }
+window.addEventListener('resize',updateBackToTop);
 window.addEventListener('scroll',updateBackToTop,{passive:true});
 updateBackToTop();
 const contactButton=document.querySelector('.nav-btn');
