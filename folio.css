@@ -628,3 +628,83 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 @media(prefers-reduced-transparency:reduce),(forced-colors:active){
   #nav{background:#101010;backdrop-filter:none;-webkit-backdrop-filter:none}
 }
+
+/* Cool light on the grain. Keep the canvas clear below About. */
+main{--ice:#b6d8ff;--line:#aecaf437;--accent:#bdd5ee;position:relative;isolation:isolate}
+main>section{position:relative;isolation:isolate}
+main>section::before{
+ content:"";position:absolute;pointer-events:none;z-index:-1;
+ inset:0 calc(50% - 50vw);inset-inline:calc(50% - 50cqw)
+}
+main .hero::before{
+ top:calc(-1 * max(64px,7vh));
+ background:radial-gradient(ellipse 52% 64% at 76% 41%,#33548199,transparent 78%),
+ radial-gradient(ellipse 76% 95% at 98% -10%,#274569aa,transparent 83%),
+ radial-gradient(ellipse 46% 54% at 3% 32%,#1b304f88,transparent);
+ mask-image:linear-gradient(black 72%,transparent)
+}
+#work::before{background:radial-gradient(ellipse 58% 50% at 0 50%,#1a375e9c,transparent),radial-gradient(ellipse 48% 32% at 93% 68%,#2229498c,transparent)}
+#experience::before{background:radial-gradient(ellipse 60% 50% at 30% 50%,#142f52ae,transparent)}
+#skills::before{background:radial-gradient(ellipse 70% 50% at 86% 50%,#25365b99,transparent)}
+#about::before{background:radial-gradient(ellipse 40% 50% at 18% 50%,#18365988,transparent)}
+main em{color:var(--ice)}
+@supports(background-clip:text){
+ main em{background:linear-gradient(120deg,#f5f8ff 3%,#b5d3f6 55%,#849dc9);background-clip:text;color:transparent;padding-right:.07em}
+}
+main p,.role ul{color:#c9d0da}
+.location,.period,#skills .label,#about .label,.heading .label{color:var(--ice)}
+.location i{background:#cff1ff;box-shadow:0 0 0 5px #72b7ff20,0 0 16px #81ccff}
+main .primary{background:linear-gradient(145deg,#fff,#c9def6);border-radius:10px;box-shadow:0 4px 30px #7aadff22;color:#081322}
+main .under{border-color:#9cb4cf69}
+main .under:hover{color:var(--ice);border-color:currentColor}
+#plate{pointer-events:none;background:none;isolation:isolate}
+#plate::before{content:"";position:absolute;inset:-8% -5%;background:radial-gradient(#a8ceff55 .85px,transparent 1px) center/17px 17px,radial-gradient(ellipse,#4774ae88,transparent 68%);mask-image:radial-gradient(ellipse,#000 30%,transparent 73%)}
+#plate svg{filter:sepia(.22) hue-rotate(170deg) saturate(1.8) drop-shadow(0 15px 15px #02071288)}
+#plate svg>g:nth-child(5)>g rect[fill="#eee"]{fill:#9bdeff}
+figcaption button,summary b{color:#dbeaff;border:1px solid #b2d5ff59;display:grid;place-items:center;width:42px;height:42px;border-radius:50%}
+figcaption button:hover,summary:hover b{color:#061221;background:var(--ice)}
+figcaption a{color:#d4e5ff}
+#work .heading{margin-bottom:32px}
+#work article{padding-block:12px clamp(44px,5vw,80px)}
+#work summary strong{color:#edf4ff}
+#work summary:hover strong,.company,.role li::marker{color:var(--ice)}
+#work summary span{color:#bcc8da}
+main .stack{font-size:12px;line-height:1.85}
+.sample,#lecture article>div:last-child{background:linear-gradient(130deg,#142338,#080d15 84%);border:1px solid #93bbec38;border-radius:16px;padding:clamp(20px,2.4vw,36px)}
+.sample .label{color:#c9ddf8}
+.sample p{margin:0}
+.steps{gap:0;border-bottom:1px solid #d9e8ff24}
+.steps button{flex:1;color:#bac3d1}
+.steps button[aria-pressed=true]{color:#d2edff;background:linear-gradient(transparent,#91ceff20)}
+.steps button:hover{color:white}
+.timeline>li:first-child .role::before{background:#c2e4ff;box-shadow:0 0 0 6px #82b7ff22,0 0 22px #86c7ff}
+.role{border-color:#85b9e961}
+.disciplines{gap:3%}
+.disciplines>div{position:relative;padding:26px 0 6px;border-color:#94bfff66}
+.disciplines small{line-height:28px}
+.disciplines>div::after{content:"";position:absolute;right:2px;top:21px;width:42px;height:38px;background:var(--symbol) center/contain no-repeat}
+.disciplines h3{margin-top:32px}
+@media(max-width:850px){
+ .disciplines{gap:26px}
+ .disciplines h3{margin-top:20px}
+ main .hero::before{background:radial-gradient(ellipse 85% 40% at 86% 13%,#213a5ba1,transparent),radial-gradient(ellipse 75% 40% at 52% 70%,#274b76cf,transparent);mask-image:linear-gradient(black 85%,transparent)}
+ #plate::before{inset:-4% 0}
+}
+@media(max-width:660px){
+ #work .heading{margin-bottom:24px}
+ summary b{width:34px;height:34px}
+ #work summary span{font-size:13px}
+ .steps{gap:4px 10px}
+ .steps button{font-size:12px}
+}
+@media(prefers-reduced-motion:no-preference){
+ html:not(.still) .hero::before{animation:lightShift 10s ease-in-out infinite alternate}
+ html:not(.still) main :is(a,button,summary b,strong){transition:color .25s,background-color .25s,box-shadow .25s,transform .25s}
+ html:not(.still) .primary:hover{transform:translateY(-2px);box-shadow:0 6px 32px #86bfff55}
+ html:not(.still) figcaption button:hover{transform:translateY(-2px)}
+}
+@keyframes lightShift{from{opacity:.74}to{opacity:1}}
+@media(forced-colors:active){main em{color:CanvasText;background:none}}
+.disciplines>div:nth-child(1){--symbol:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2044%2040%22%20fill%3D%22none%22%20stroke%3D%22%23afd0f7%22%20stroke-width%3D%221.4%22%20stroke-linejoin%3D%22round%22%20stroke-linecap%3D%22round%22%3E%3Crect%20x%3D%224%22%20y%3D%226%22%20width%3D%2236%22%20height%3D%2228%22%20rx%3D%224%22%2F%3E%3Cpath%20d%3D%22M4%2014h36M10%2010h1m4%200h1M16%2020l-5%204%205%204m11-8%205%204-5%204M23%2019l-3%2010%22%2F%3E%3C%2Fsvg%3E")}
+.disciplines>div:nth-child(2){--symbol:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2044%2040%22%20fill%3D%22none%22%20stroke%3D%22%23afd0f7%22%20stroke-width%3D%221.4%22%20stroke-linejoin%3D%22round%22%20stroke-linecap%3D%22round%22%3E%3Cpath%20d%3D%22M22%203%2042%2013%2022%2023%202%2013ZM2%2020l20%2010%2020-10M2%2027l20%2010%2020-10%22%2F%3E%3C%2Fsvg%3E")}
+.disciplines>div:nth-child(3){--symbol:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2044%2040%22%20fill%3D%22none%22%20stroke%3D%22%23afd0f7%22%20stroke-width%3D%221.4%22%20stroke-linejoin%3D%22round%22%20stroke-linecap%3D%22round%22%3E%3Cellipse%20cx%3D%2222%22%20cy%3D%228%22%20rx%3D%2216%22%20ry%3D%225%22%2F%3E%3Cpath%20d%3D%22M6%208v23a16%205%200%200%200%2032%200V8M6%2019a16%205%200%200%200%2032%200M13%2016v1m0%2010v1%22%2F%3E%3C%2Fsvg%3E")}
