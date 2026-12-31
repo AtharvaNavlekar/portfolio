@@ -58,6 +58,17 @@ const windows=[
   <path d="M60 158L91 132L110 138L143 110L158 118L192 93" fill="none" stroke="${accent}" stroke-width="4"/>`,
   `<rect width="220" height="55" fill="${ink}"/>${repeat(7,i=>`<rect x="${12+i*29}" y="14" width="8" height="26" fill="white"/>`)}${repeat(25,i=>`<rect x="${12+i%5*40}" y="${65+Math.floor(i/5)*30}" width="35" height="25" fill="${i===12?accent:i%3?ink:'#888'}"/>`)}`,
 ];
+const plate=byId('plate');
+const diagram=document.createElement('div');
+plate.append(diagram);
+const artwork=document.querySelector(".mural img");
+for(const side of ["left","right"]){
+  const hand=new Image();
+  hand.alt="";
+  hand.className="engraving "+side;
+  hand.src=artwork.src;
+  plate.append(hand);
+}
 let current=0;
 function draw(n){
   current=(n+list.length)%list.length;
@@ -65,8 +76,8 @@ function draw(n){
   const link=byId('figureLink');
   link.href='#'+item.id;
   link.textContent='Fig. 0'+(current+1)+' / '+item.querySelector('strong').textContent+' ↗';
-  byId('plate').innerHTML=`<svg viewBox="0 0 600 472" xmlns="http://www.w3.org/2000/svg">
-  <path d="M19 25h12m-6-6v12M569 25h12m-6-6v12M19 447h12m-6-6v12M569 447h12m-6-6v12" stroke="#aaa" stroke-width="1.8"/>
+  diagram.innerHTML=`<svg viewBox="0 0 600 472" xmlns="http://www.w3.org/2000/svg">
+  <path d="M569 25h12m-6-6v12M19 447h12m-6-6v12" stroke="#aaa" stroke-width="1.8"/>
   <g stroke="#666" fill="none" stroke-dasharray="4 5">
   <path d="M102 80V378M498 80V378M300 15V460M32 172L524 445M568 172L76 445M32 295L524 22M568 295L76 22"/>
   </g>
