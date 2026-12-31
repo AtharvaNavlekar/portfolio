@@ -212,32 +212,62 @@ article{padding-block:14px 44px}
 @media(max-width:1080px){.signature{grid-template-columns:1fr;gap:42px}}
 
 /* Contact */
-#footer{position:relative;text-align:center;border-top:1px solid var(--line)}
+#footer{position:relative;border-top:1px solid var(--line);isolation:isolate}
 #contact{position:absolute;top:0}
-.footer-content{padding:clamp(60px,7vw,112px) 0}
-.footer-content .label{display:flex;align-items:center;justify-content:center;gap:15px;color:#bbb}
-.footer-content .label::before,.footer-content .label::after{content:"";width:36px;height:1px;background:#555}
-.footer-content h2{font-size:min(8.3vw,136px);line-height:1.06;margin:24px 0 32px}
-.mail-row,.socials,.footer-base{display:flex;align-items:center;justify-content:center;flex-wrap:wrap}
-.mail-row{gap:16px}
-#email-link{font-size:clamp(18px,2vw,30px);letter-spacing:-.035em;border-bottom:1px solid #777;padding:6px 0}
-#copy{border-radius:30px;border:1px solid #494949;color:#ddd;font-size:13px;min-width:106px;min-height:44px}
-#copy:hover,#copy:focus-visible{color:#111;background:#fff}
-.socials{gap:clamp(18px,3vw,50px);margin-top:38px}
-.socials a,.footer-base button{display:inline-flex;align-items:center;min-height:44px;gap:6px}
-.socials a{color:#ccc;font-size:15px;transition:color .2s,transform .2s}
-.socials a:hover{color:white;transform:translateY(-3px)}
-.footer-base{justify-content:space-between;border-top:1px solid var(--line);padding:18px 82px 18px 0;font-size:13px;color:#aaa}
-.footer-base button:hover{color:white}
-@media(max-width:700px){
- .footer-content h2{font-size:14vw;max-width:7em;margin:22px auto 26px}
- .mail-row{flex-direction:column}
- .socials{margin-top:24px}
- .footer-base{font-size:12px;padding-right:44px;gap:4px}
+.invitation{position:relative;padding:clamp(60px,8vw,126px) 0;isolation:isolate}
+.pitch{width:43%}
+.badge,.write{display:inline-flex;align-items:center;gap:9px;border:1px solid #454545;padding:5px 13px;border-radius:24px;font-size:13px}
+.badge span{font-size:19px}
+.pitch h2{margin:20px 0;line-height:.99;font-size:clamp(55px,6.2vw,100px)}
+.pitch p{max-width:405px}
+.write{border-radius:14px;padding:13px 22px;font-size:15px;background:linear-gradient(#373737,#555);box-shadow:inset 0 1px 2px #fff9;border-color:#919191}
+.write:hover{background:white;color:black}
+.studio{position:absolute;inset:0 calc(50% - 50vw) 0 36%;overflow:hidden;z-index:-1;pointer-events:none;mask-image:linear-gradient(90deg,transparent,#000 27%),linear-gradient(black 40%,transparent 96%);mask-composite:intersect}
+.editor{position:absolute;left:23%;top:9%;display:flex;width:105%;height:115%;background:linear-gradient(140deg,#111,#252525);border:1px solid #484851;border-radius:18px;transform-origin:top left;transform:perspective(1400px) rotateZ(9deg) rotateX(27deg) skewX(-14deg);font-size:clamp(14px,1.1vw,19px);color:#eee}
+.files{width:38%;border-right:1px solid #444}
+.code{flex:1}
+.editor div div{padding:1em 1.5em;border-bottom:1px solid #383838}
+.editor pre{padding:0 1.6em;font: .85em/2.25 monospace;color:#ccc}
+.editor b{color:#c1b4ea;font-weight:400}
+.editor i{color:#777}
+.editor u{text-decoration:none;color:#eac098}
+.editor mark{background:none;color:#91ceb9}
+.directory{display:grid;grid-template-columns:2fr 1fr 1fr minmax(288px,1.8fr);gap:4%;padding-top:40px}
+.directory h3{font:500 15px/1.5 Geist,Arial,sans-serif;letter-spacing:0;margin:0 0 10px}
+.directory a,.directory button{display:block;color:#aaa;font-size:14px;padding:7px 0}
+.directory a:hover,.directory button:hover{color:white}
+.directory .identity>a{color:#fff;font-weight:500;font-size:23px;line-height:1.1;letter-spacing:-.045em;padding:0}
+.identity p{color:#aaa;font-size:14px;margin:14px 0 6px;max-width:255px}
+.identity #motion{font-size:12px}
+.mail-row{display:flex;align-items:center;justify-content:space-between;border:1px solid #444;background:#101010;border-radius:12px;gap:6px;padding:5px 5px 5px 12px}
+#email-link{font-size:13px;color:#ddd;overflow-wrap:anywhere}
+#copy{padding:10px 9px;font-size:12px;white-space:nowrap;color:#eee;background:#282828;border-radius:8px;border:1px solid #484848}
+#copy:hover{background:#fff;color:black}
+.mural{position:relative;width:100vw;margin-left:calc(50% - 50vw);height:34vw;overflow:hidden;pointer-events:none}
+.mural img{position:absolute;width:100%;height:auto;top:-2vw;left:0}
+.credit{position:absolute;top:37%;left:50%;transform:translateX(-50%);font-size:clamp(11px,1vw,16px);text-align:center;color:#aaa;line-height:1.55}
+.surname{position:absolute;bottom:-4vw;width:100%;font-size:22vw;line-height:1;text-align:center;letter-spacing:-.085em;padding-right:.085em;color:#202020;mix-blend-mode:screen}
+@media(max-width:940px){
+ .directory{grid-template-columns:1.5fr 1fr 1fr;gap:26px}
+ .address{grid-column:1/-1;max-width:385px}
+ .editor{left:26%;width:130%;font-size:12px}
+ .pitch{width:49%}
 }
-@media(max-width:380px){
- .footer-base{flex-direction:column;padding:18px 0}
- .socials a{font-size:14px}
+@media(max-width:660px){
+ .invitation{padding:54px 0 0}
+ .pitch{width:100%}
+ .pitch h2{font-size:15vw}
+ .studio{position:relative;inset:auto;margin:32px 0 0;height:56vw;mask-image:linear-gradient(black 36%,transparent)}
+ .editor{top:2%;left:16%;width:140%;font-size:clamp(8px,2.3vw,13px);border-radius:10px}
+ .directory{padding-top:14px;grid-template-columns:1fr 1fr;gap:24px}
+ .identity{grid-column:1/-1}
+ .identity p{max-width:340px}
+ .address{max-width:none}
+ .mural{margin-top:24px;height:43vw}
+ .credit{top:3%;font-size:10px}
+ .mural img{top:6vw}
+ .directory a{padding-block:10px}
+ #copy{min-height:44px}
 }
 #go-up-btn{position:fixed;bottom:40px;right:40px;display:grid;place-items:center;border-radius:50%;width:60px;height:60px;color:white;background:#141414cc;border:1px solid #393939;backdrop-filter:blur(20px);z-index:5;opacity:0;visibility:hidden;transform:translateY(20px);transition:all .35s}
 #go-up-btn.show{opacity:1;visibility:visible;transform:none}
