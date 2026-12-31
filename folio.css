@@ -148,6 +148,19 @@ article{padding-left:0}
 }
 
 #autograph{width:100%;color:#fff;display:block;position:relative}
+/* Each stroke uses the same cycle, including the hold and fade. */
+#autograph.writing .an-svg{animation:inkFade 5.6s linear infinite}
+#autograph.writing .pen{stroke-dasharray:1 2;animation:inkA 5.6s cubic-bezier(.36,.06,.29,1) infinite}
+#autograph.writing #ink1 .pen{animation-name:crossA}
+#autograph.writing #ink2 .pen{animation-name:leadN}
+#autograph.writing #ink3 .pen{animation-name:inkN}
+#autograph.writing #ink4 .pen{animation-name:underlineAN}
+@keyframes inkFade{0%,100%{opacity:0}4%,90%{opacity:1}}
+@keyframes inkA{0%{stroke-dashoffset:1.1}17%,100%{stroke-dashoffset:0}}
+@keyframes crossA{0%,17%{stroke-dashoffset:1.1}22%,100%{stroke-dashoffset:0}}
+@keyframes leadN{0%,23%{stroke-dashoffset:1.1}33%,100%{stroke-dashoffset:0}}
+@keyframes inkN{0%,32%{stroke-dashoffset:1.1}48%,100%{stroke-dashoffset:0}}
+@keyframes underlineAN{0%,49%{stroke-dashoffset:1.1}60%,100%{stroke-dashoffset:0}}
 .an-svg{width:100%;height:auto;display:block}
 .animated-logo{width:450px;text-align:center;justify-self:center}
 .animated-logo .full-name{margin:0;color:#bbb;line-height:1.6;font-weight:400}
