@@ -1,6 +1,7 @@
 *{box-sizing:border-box}
 :root{color-scheme:dark;--ink:#f6f6f6;--accent:#dfdfdf;--paper:#000;--line:#353535;--dot:#fff;scroll-behavior:smooth}
-html{background:var(--paper);overflow-x:clip;scrollbar-width:none}
+/* Static, seamless grain on the black canvas, behind all content. */
+html{background:var(--paper) url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNDAiIGhlaWdodD0iMjQwIj48ZmlsdGVyIGlkPSJuIiB4PSIwIiB5PSIwIiB3aWR0aD0iMTAwJSIgaGVpZ2h0PSIxMDAlIiBjb2xvci1pbnRlcnBvbGF0aW9uLWZpbHRlcnM9InNSR0IiPjxmZVR1cmJ1bGVuY2UgdHlwZT0iZnJhY3RhbE5vaXNlIiBiYXNlRnJlcXVlbmN5PSIuODIiIG51bU9jdGF2ZXM9IjMiIHN0aXRjaFRpbGVzPSJzdGl0Y2giIHNlZWQ9IjkiLz48ZmVDb2xvck1hdHJpeCB2YWx1ZXM9IjAgMCAwIDAgLjY0IDAgMCAwIDAgLjc3IDAgMCAwIDAgLjg4IC4xNCAwIDAgMCAtLjA0OSIvPjwvZmlsdGVyPjxyZWN0IHdpZHRoPSIxMDAlIiBoZWlnaHQ9IjEwMCUiIGZpbHRlcj0idXJsKCNuKSIvPjwvc3ZnPg==") repeat;overflow-x:clip;scrollbar-width:none}
 html::-webkit-scrollbar{display:none}
 /* Measure the full-bleed artwork against usable page width. */
 @supports(width:1cqw){
@@ -8,7 +9,7 @@ html::-webkit-scrollbar{display:none}
  #footer .mural{width:100cqw;margin-left:calc(50% - 50cqw)}
  @media(min-width:661px){#footer .studio{right:calc(50% - 50cqw)}}
 }
-body{max-width:1510px;margin:auto;padding:0 6%;color:var(--ink);background:var(--paper);font:16px Geist,Arial,sans-serif}
+body{max-width:1510px;margin:auto;padding:0 6%;color:var(--ink);font:16px Geist,Arial,sans-serif}
 a,button,summary{color:inherit;cursor:pointer;text-decoration:none}
 button{color:inherit;border:0;background:none;padding:0;font:inherit}
 :focus-visible{outline:3px solid #fff;outline-offset:4px}
@@ -627,19 +628,3 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 @media(prefers-reduced-transparency:reduce),(forced-colors:active){
   #nav{background:#101010;backdrop-filter:none;-webkit-backdrop-filter:none}
 }
-
-/* The same engraving frames the project illustration and closes the page. */
-#plate:has(.engraving){overflow:clip;
- background:radial-gradient(ellipse closest-side,#192537 0%,#0a121c 58%,transparent 100%);
- isolation:isolate;
-}
-#plate:has(.engraving) svg{inset:18%;width:64%;height:64%;filter:sepia(.22) hue-rotate(168deg) saturate(1.5)}
-.engraving{display:none}
-#plate:has(.engraving) .engraving{display:block;position:absolute;width:112%;height:auto;pointer-events:none;mix-blend-mode:screen;filter:sepia(.33) hue-rotate(168deg) saturate(1.6) brightness(.9)}
-.engraving.left{top:-1%;left:-5%;clip-path:inset(0 52% 0 0);mask-image:linear-gradient(90deg,transparent 6%,black 25%)}
-.engraving.right{bottom:-2%;right:-5%;clip-path:inset(0 0 0 52%);mask-image:linear-gradient(270deg,transparent 6%,black 25%)}
-@media(prefers-reduced-motion:no-preference){
- html:not(.still) .engraving{animation:drift 8s ease-in-out infinite alternate}
- html:not(.still) .engraving.right{animation-direction:alternate-reverse}
-}
-@keyframes drift{from{translate:-.6% -2%}to{translate:.6% 2%}}
