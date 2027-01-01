@@ -109,7 +109,7 @@ article{padding-left:0}
     color: inherit;
 }
 
-.logo-link h3 {
+.logo-link > span {
     margin:0;
     font:500 14px/normal Manrope, Gilroy, sans-serif;
     text-transform:uppercase;
@@ -198,7 +198,7 @@ article{padding-block:36px 80px}
 
 .full-name{margin:30px 0 0;letter-spacing:clamp(3px,.55vw,8px);font-size:clamp(13px,1.3vw,18px)}
 .opportunity p{font-size:18px;max-width:460px;margin-bottom:32px}
-.still .logo-link h3{animation:none;stroke-dashoffset:0}
+.still .logo-link > span{animation:none;stroke-dashoffset:0}
 .still{scroll-behavior:auto}
 @media(max-width:850px){
 .hero{min-height:auto}
@@ -216,7 +216,7 @@ article{padding-block:36px 80px}
 #work .heading{margin-bottom:26px}
 article{padding-block:14px 44px}
 }
-@media(forced-colors:active){.logo-link h3{-webkit-text-fill-color:currentColor}}
+@media(forced-colors:active){.logo-link > span{-webkit-text-fill-color:currentColor}}
 
 @media(max-width:1080px){.signature{grid-template-columns:1fr;gap:42px}}
 
@@ -780,12 +780,12 @@ DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
 FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
 OTHER DEALINGS IN THE FONT SOFTWARE.
 */
-@font-face{font-family:Oswald;font-weight:700;src:url(oswald-700.ttf)}
+@font-face{font-family:Oswald;font-weight:700;font-display:swap;src:url(oswald.woff2)}
 .hero{position:relative;display:flex;align-items:center;isolation:isolate;min-height:clamp(600px,calc(100svh - max(64px,7vh)),1100px);padding:36px 0 80px}
 .hero .shot{position:absolute;z-index:-1;top:0;right:calc(50% - 50cqw);height:100%;width:min(65vw,1170px);overflow:hidden;pointer-events:none;mask-image:linear-gradient(90deg,transparent,#000 28%,#000 95%,transparent)}
 .shot img{position:absolute;width:100%;height:100%;object-fit:cover;object-position:50% 0;mask-image:linear-gradient(transparent,#000 5%,#000 83%,transparent 100%);filter:grayscale(1)}
 .headline{width:49%}
-.headline h1{margin:clamp(18px,3vh,38px) 0 clamp(23px,3.8vh,44px) -.027em;font:700 min(10.9vw,18svh,166px)/.99 Oswald,sans-serif;letter-spacing:-.055em;text-transform:uppercase}
+.headline h1{margin:clamp(18px,3vh,38px) 0 clamp(23px,3.8vh,44px) -.027em;font:700 min(10.9vw,18svh,166px)/.99 Oswald,OswaldFallback,sans-serif;letter-spacing:-.055em;text-transform:uppercase}
 .headline h1 span{display:block;color:#bcbcbc}
 .headline .label{display:flex;gap:14px;align-items:center;letter-spacing:1.4px}
 .headline .label:before{content:"";width:33px;height:1px;background:#aaa}
@@ -816,7 +816,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 
 .headline .label{font:500 11px/1.4 Geist,Arial,sans-serif;letter-spacing:.16em;color:#bbb;gap:12px}
 .headline .label:before{width:24px;background:#777}
-.headline h1{font:700 clamp(84px,min(10.5vw,18svh),157px)/.99 Oswald,sans-serif;text-transform:uppercase;letter-spacing:-.055em;margin:24px 0 22px -.045em}
+.headline h1{font:700 clamp(84px,min(10.5vw,18svh),157px)/.99 Oswald,OswaldFallback,sans-serif;text-transform:uppercase;letter-spacing:-.055em;margin:24px 0 22px -.045em}
 .headline h1 span{font-style:normal;color:#bcbcbc}
 .headline p{color:#bdbdbd;font-size:clamp(15px,1.15vw,18px);margin:0;line-height:1.5}
 .headline .actions{gap:28px;font-size:14px;margin-top:26px}
@@ -832,3 +832,21 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 .hero .location{margin-top:22px}
 }
 @media(min-width:540px) and (max-width:800px){.headline h1{font-size:11.2vw}}
+
+.logo-link > span{display:block}
+.sections{display:flex;gap:clamp(22px,3vw,52px);position:absolute;left:50%;transform:translateX(-50%);font-size:14px;color:#bbb}
+.sections a,.proof{display:inline-flex;align-items:center;min-height:44px}
+.sections a:hover,.capture a:hover{color:white}
+.evidence{display:flex;gap:22px;flex-wrap:wrap}
+#work .capture{margin:0 0 4rem 7%;font-size:13px;color:#bcbcbc}
+.capture img{width:100%;height:auto;display:block;filter:grayscale(1)}
+.capture>div{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:8px}
+.capture>div a{padding:14px 0;white-space:nowrap}
+#dialpulse article{padding-bottom:32px}
+.steps button{min-height:44px}
+#attendance{margin-top:24px}
+#attendance button:last-child{margin-left:auto}
+#work,#experience,#skills,#about,#footer{scroll-margin-top:max(72px,8vh)}
+@media(max-width:800px){.sections{display:none}#work .capture{margin-left:0;font-size:12px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto!important}*,*::before,*::after{animation:none!important;transition:none!important}}
+@font-face{font-family:OswaldFallback;src:local("Arial Bold"),local("Liberation Sans Bold");font-weight:700;size-adjust:73%}

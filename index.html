@@ -3,17 +3,19 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="Explore Atharva Navlekar’s portfolio, including DialPulse CRM, Lecture Manager and how his work in business audit shapes the software he builds for finance teams.">
+<meta name="description" content="Atharva Navlekar is a full-stack developer in Mumbai. Explore DialPulse CRM and Lecture Manager, try sample workflows and see the source code.">
 <meta name="theme-color" content="#000000">
 <title>Atharva Navlekar | Full-Stack Developer in Mumbai</title>
 <link rel="canonical" href="https://atharvanavlekar.netlify.app/">
 <meta property="og:type" content="profile">
 <meta property="og:url" content="https://atharvanavlekar.netlify.app/">
 <meta property="og:title" content="Atharva Navlekar | Full-Stack Developer in Mumbai">
-<meta property="og:description" content="Explore Atharva Navlekar’s portfolio, including DialPulse CRM, Lecture Manager and how his work in business audit shapes the software he builds for finance teams.">
-<meta property="og:image" content="https://atharvanavlekar.netlify.app/atharva-navlekar.webp">
+<meta property="og:description" content="Atharva Navlekar is a full-stack developer in Mumbai. Explore DialPulse CRM and Lecture Manager, try sample workflows and see the source code.">
+<meta property="og:image" content="https://atharvanavlekar.netlify.app/atharva-portfolio.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Black and white portrait of Atharva Navlekar">
-<meta name="twitter:card" content="summary">
+<meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -30,7 +32,7 @@
       "@id": "https://atharvanavlekar.netlify.app/#profile",
       "url": "https://atharvanavlekar.netlify.app/",
       "name": "Atharva Navlekar | Full-Stack Developer in Mumbai",
-      "description": "Explore Atharva Navlekar’s portfolio, including DialPulse CRM, Lecture Manager and how his work in business audit shapes the software he builds for finance teams.",
+      "description": "Atharva Navlekar is a full-stack developer in Mumbai. Explore DialPulse CRM and Lecture Manager, try sample workflows and see the source code.",
       "inLanguage": "en-IN",
       "isPartOf": {
         "@id": "https://atharvanavlekar.netlify.app/#website"
@@ -65,6 +67,7 @@
 <link rel="icon" href="favicon.ico" sizes="16x16 32x32 48x48">
 <link rel="icon" href="favicon.svg" type="image/svg+xml" sizes="any">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preload" href="oswald.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="folio.css">
 <script src="folio.js" defer></script>
 
@@ -73,25 +76,37 @@
 <body id="top">
 <a class="skip" href="#main">Skip to content</a>
 <nav id="nav" aria-label="Main">
-<a class="logo-link" href="#top" aria-label="The Navlekar — back to top"><h3><b>THE.</b>NAVLEKAR</h3></a>
+<a class="logo-link" href="#top" aria-label="The Navlekar — back to top"><span><b>THE.</b>NAVLEKAR</span></a>
+<div class="sections"><a href="#work">Work</a><a href="#experience">Experience</a><a href="#skills">Skills</a><a href="#about">About</a></div>
 <a class="nav-btn" href="#footer">CONTACT ME</a>
 </nav>
 <main id="main">
 <section class="hero">
-<div class="shot"><img src="atharva-navlekar.webp" width="1254" height="1254" alt="Atharva Navlekar" fetchpriority="high"></div>
+<div class="shot"><img src="atharva-navlekar.webp" srcset="atharva-navlekar-480.webp 480w, atharva-navlekar-800.webp 800w, atharva-navlekar-1080.webp 1080w, atharva-navlekar.webp 1254w" sizes="(max-width:800px) 100vw, min(65vw,1170px)" width="1254" height="1254" alt="Atharva Navlekar" fetchpriority="high"></div>
 <div class="headline"><div class="label">Full-stack developer</div>
 <h1>Atharva <span>Navlekar</span></h1>
-<p>I build software that solves real-world problems.</p>
+<p>I build web apps that help teams track leads and students plan their day.</p>
 <div class="actions"><a class="primary" href="#work"><span aria-hidden="true">↓</span> View work</a><a class="under" href="https://atharvanavlekar.netlify.app/Assets/Atharva%20Deepak%20Navlekar.pdf">Resume <span class="arrow" aria-hidden="true">→</span></a></div></div>
 <div class="label location"><i></i>Mumbai, India <span>/</span> <time id="clock">IST</time></div></section><section id="work">
 <div class="heading"><h2>Selected work<sup>(02)</sup></h2><span class="label">Projects</span></div>
-<details open id="dialpulse"><summary><small>01</small><strong>DialPulse</strong><span>Customer management software · In progress</span><b></b></summary>
-<article><div><h3>How DialPulse tracks loan enquiries</h3><p>When someone asks about a loan, the team needs to know what they asked for, who will call them and when. I'm building DialPulse so everyone can see those details in one place.</p><p>I keep the customer profile separate from each loan enquiry. If a customer asks about two loans, each can have its own follow-up date without overwriting the other.</p><div class="stack">React · TypeScript · Express · PostgreSQL</div></div>
+<details open id="dialpulse"><summary><small>01</small><strong>DialPulse</strong><span>Sales CRM · Prototype</span><b></b></summary>
+<article><div><h3>How DialPulse tracks loan enquiries</h3><p>When someone asks about a loan, the team needs to know what they asked for, who will call them and when. DialPulse shows the caller, the enquiry and the next step together. Calling and messaging integrations are still in development.</p><p>I keep the customer profile separate from each loan enquiry. If a customer asks about two loans, each can have its own follow-up date without overwriting the other.</p><div class="stack">React · TypeScript · Express · PostgreSQL</div>
+<a class="under proof" href="https://github.com/AtharvaNavlekar/Client-CRM">View DialPulse code ↗︎</a></div>
 <div class="sample"><div class="label">Example with sample data</div>
 <div class="steps"><button aria-pressed="true">Enquiry</button><button aria-pressed="false">Assignment</button><button aria-pressed="false">Follow-up</button></div>
-<div aria-live="polite"><h3 id="stage">Home loan enquiry</h3><p id="note">A customer requests a call about a home loan. The team records the request and preferred contact time.</p></div></div></article></details>
+<div aria-live="polite"><h3 id="stage">Home loan enquiry</h3><p id="note">A customer requests a call about a home loan. The team records the request and preferred contact time.</p></div></div></article>
+<div class="capture"><a href="pipeline.webp"><img loading="lazy" alt="DialPulse dashboard showing the lead pipeline by stage and upcoming callbacks. Open full-size screenshot." src="pipeline.webp" width="1196" height="429"></a>
+<div>DialPulse dashboard · Sample data <a href="pipeline.webp">Enlarge ↗︎</a></div></div></details>
 <details open id="lecture"><summary><small>02</small><strong>Lecture Manager</strong><span>Web app for students</span><b></b></summary>
-<article><div><h3>Classes, attendance and assignments</h3><p>I built Lecture Manager so students can check their timetable, track attendance and manage assignments. They can also look up the teacher for each class.</p><div class="stack">React · Tailwind CSS · Node.js</div></div><div><h3>Why I kept two records</h3><p>A timetable shows when a class is scheduled. Attendance shows who was there. I kept them separate so students can compare the two without confusing them.</p><a class="under" href="https://www.jetir.org/view?paper=JETIR2602031">Read our Lecture Manager paper <span class="arrow" aria-hidden="true">→</span></a></div></article></details>
+<article><div><h3>Classes, attendance and assignments</h3>
+<p>I built the web app and co-authored the research paper. I kept the timetable separate from attendance so students can compare what was scheduled with what they attended.</p>
+<div class="stack">React · Tailwind CSS · Node.js</div>
+<div class="evidence"><a class="under proof" href="https://github.com/AtharvaNavlekar/lecture-manager">View code ↗︎</a>
+<a class="under proof" href="https://www.jetir.org/view?paper=JETIR2602031">Read our paper ↗︎</a></div></div>
+<div class="sample"><div class="label">Attendance demo · Sample data</div>
+<p>Mark today's database class to see how it changes your attendance.</p>
+<div class="steps" id="attendance"><button aria-pressed="false">Present</button><button aria-pressed="false">Absent</button><button>Reset</button></div>
+<div aria-live="polite"><h3 id="rate">80% attendance</h3><p id="count">8 of 10 classes attended. Today is unmarked.</p></div></div></article></details>
 </section>
 <section id="experience" aria-labelledby="career-heading">
 <div class="heading"><h2 id="career-heading">Work <em>experience.</em></h2>
@@ -141,7 +156,7 @@
     <div class="pitch">
       <div class="badge"><span aria-hidden="true">✧</span> Get in touch</div>
       <h2 id="contact-heading">Let's build<br><em>something.</em></h2>
-      <p>I'm looking for work in full-stack development or business analysis. I'm especially interested in financial software.</p>
+      <p>I'm looking for work in full-stack development or business analysis. I enjoy turning complex workflows into simple tools.</p>
       <div class="contact-actions"><a href="mailto:thenavlekar@gmail.com" class="write" id="email-link">Email me <span class="arrow" aria-hidden="true">→</span></a><button id="copy" aria-live="polite">Copy email</button></div>
     </div>
     <div class="studio" aria-hidden="true">

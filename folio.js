@@ -43,7 +43,7 @@ const stages=[
  ['Assign a caller','Rohan is assigned to the enquiry. Everyone on the team can see that he will make the first call.'],
  ['Schedule the next call','The customer asks for a call on Thursday at 4 pm. Rohan saves the time with the enquiry.']
 ];
-const steps=document.querySelectorAll('.steps button');
+const steps=document.querySelectorAll('#dialpulse .steps button');
 steps.forEach((button,i)=>button.onclick=()=>{
   steps.forEach(b=>b.setAttribute('aria-pressed',String(b===button)));
   byId('stage').textContent=stages[i][0];
@@ -75,3 +75,13 @@ contactButton.onpointermove=e=>{
   contactButton.style.translate=((e.clientX-r.left-r.width/2)*.1)+'px '+((e.clientY-r.top-r.height/2)*.1)+'px';
 };
 contactButton.onpointerleave=()=>contactButton.style.translate='';
+
+const attendance = document.querySelectorAll('#attendance button');
+attendance.forEach((button,index)=>button.onclick=()=>{
+  const reset=index===2;
+  const attended=index===0 ? 9 : 8;
+  const total=reset ? 10 : 11;
+  for(const choice of [attendance[0],attendance[1]]) choice.setAttribute('aria-pressed',String(choice===button));
+  byId('rate').textContent=Math.round(attended*100/total)+'% attendance';
+  byId('count').textContent=attended+' of '+total+' classes attended. '+(reset?'Today is unmarked.':'Today: '+button.textContent+'.');
+});
